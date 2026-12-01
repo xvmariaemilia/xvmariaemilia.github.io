@@ -10,6 +10,7 @@ const LINKS = [
     kind: 'map',
     title: 'Ceremonia religiosa',
     place: 'Iglesia San Gabriel',
+    area: 'Valle de los Chillos',
     detail: '11:00 a. m.',
     href: 'https://maps.app.goo.gl/vJcQS1UN3inPum4M7',
   },
@@ -81,19 +82,31 @@ function Reveal({ children, delay = 0 }) {
 
 /* ───────── App ───────── */
 export default function Links() {
-  // 0 → foto completa, 1 → foto desvanecida
+  const photoRef = useRef(null)
+  const heroRef = useRef(null)
+
+  // Respaldo para navegadores sin animaciones por scroll (CSS animation-timeline)
   useEffect(() => {
+    if (window.CSS?.supports?.('animation-timeline: scroll()')) return
     let raf = 0
     const update = () => {
       raf = 0
-      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.6)))
-      document.documentElement.style.setProperty('--p', p.toFixed(3))
+      const h = window.innerHeight
+      const p = Math.min(1, Math.max(0, window.scrollY / (h * 0.6)))
+      const photo = photoRef.current
+      const hero = heroRef.current
+      if (photo) {
+        photo.style.opacity = String(1 - p * 0.88)
+        photo.style.transform = `translate3d(0, ${(p * h * 0.06).toFixed(1)}px, 0) scale(${1 + p * 0.06})`
+      }
+      if (hero) hero.style.opacity = String(Math.max(0, 1 - p * 1.4))
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
+      cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
@@ -103,10 +116,13 @@ export default function Links() {
     <main className="lt">
       <div className="lt-bg" aria-hidden="true">
         <div className="lt-glow" />
-        <img className="lt-photo" src="./muti.webp" alt="" />
+        <div className="lt-photo-wrap">
+          <img ref={photoRef} className="lt-photo" src="./muti.webp" alt="" decoding="async" />
+          <div className="lt-photo-fade" />
+        </div>
       </div>
 
-      <header className="lt-hero">
+      <header ref={heroRef} className="lt-hero">
         <p className="lt-kicker">Mis <span>XV años</span></p>
         <h1 className="lt-name">María Emilia</h1>
         <p className="lt-date"><Sparkle size={11} filled /> 6 de febrero de 2027 <Sparkle size={11} filled /></p>
@@ -133,6 +149,7 @@ export default function Links() {
                 <span className="lt-btn__text">
                   <span className="lt-btn__title">{l.title}</span>
                   <span className="lt-btn__place">{l.place}</span>
+                  {l.area && <span className="lt-btn__area">{l.area}</span>}
                   {l.detail && <span className="lt-btn__detail">{l.detail}</span>}
                 </span>
                 <span className="lt-btn__cta">{disabled ? 'Próximamente' : l.kind === 'map' ? 'Abrir mapa' : 'Escribir'}</span>
