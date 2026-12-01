@@ -39,28 +39,39 @@ body {
   position: absolute; left: 50%; top: 42%; width: 140vw; max-width: 760px; aspect-ratio: 1;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(233, 196, 106, .22) 0%, rgba(207, 227, 243, .35) 40%, transparent 68%);
-  opacity: calc(1 - var(--p));
-  will-change: opacity;
 }
-.lt-photo {
+.lt-photo-wrap {
   position: absolute; left: 50%; bottom: 0;
-  width: min(100vw, 520px); height: 66vh; height: 66svh; object-fit: contain; object-position: bottom center;
-  transform: translateX(-50%) translateY(calc(var(--p) * 6vh)) scale(calc(1 + var(--p) * .06));
-  opacity: calc(1 - var(--p) * .88);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
-          mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+  width: min(100vw, 520px); height: 66vh; height: 66svh;
+  transform: translateX(-50%);
   animation: photo-in 1.4s .2s var(--ease) backwards;
 }
-@keyframes photo-in { from { opacity: 0; translate: 0 24px; } }
+.lt-photo {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: bottom center;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+/* Desvanecido inferior: un degradado encima (más barato que mask-image en móvil) */
+.lt-photo-fade {
+  position: absolute; left: -10%; right: -10%; bottom: 0; height: 38%;
+  background: linear-gradient(to bottom, rgba(228, 240, 249, 0) 0%, rgba(228, 240, 249, .85) 70%, var(--sky-100) 100%);
+}
+@keyframes photo-in { from { opacity: 0; transform: translateX(-50%) translateY(24px); } }
+
+/* Efecto al deslizar: lo hace el navegador en el compositor (sin JS) cuando lo soporta */
+@keyframes photo-scroll { to { opacity: .12; transform: translateY(6vh) scale(1.06); } }
+@keyframes hero-scroll { to { opacity: 0; } }
+@supports (animation-timeline: scroll()) {
+  .lt-photo { animation: photo-scroll linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
+  .lt-hero { animation: hero-scroll linear both; animation-timeline: scroll(root); animation-range: 0 45vh; }
+}
 
 /* ───── Portada ───── */
 .lt-hero {
   position: relative; z-index: 1;
   min-height: 100vh; min-height: 100svh;
   padding: 56px 24px 0; text-align: center;
-  opacity: calc(1 - var(--p) * 1.4);
   will-change: opacity;
 }
 .lt-hero > * { animation: rise 1s var(--ease) backwards; }
@@ -85,8 +96,7 @@ body {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--sans); font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
   color: var(--ink-soft);
-  padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .7);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .85);
 }
 .sparkle { color: var(--gold-mid); }
 
@@ -121,8 +131,7 @@ body {
   padding: 16px 16px 16px 14px;
   border-radius: 18px;
   text-decoration: none; color: var(--navy-900);
-  background: rgba(255, 255, 255, .82);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, .93);
   border: 1px solid rgba(196, 147, 47, .45);
   box-shadow: 0 14px 30px -18px rgba(14, 58, 92, .55);
   transition: transform .2s var(--ease), box-shadow .2s, background .2s;
@@ -140,6 +149,7 @@ body {
 .lt-btn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; }
 .lt-btn__title { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.35rem; line-height: 1.1; color: var(--navy); }
 .lt-btn__place { font-family: var(--sans); font-weight: 600; font-size: .82rem; letter-spacing: .04em; margin-top: 3px; }
+.lt-btn__area { font-family: var(--sans); font-size: .74rem; color: var(--navy); margin-top: 1px; }
 .lt-btn__detail { font-family: var(--sans); font-size: .72rem; color: var(--ink-soft); margin-top: 2px; }
 
 .lt-btn__cta {
@@ -152,7 +162,7 @@ body {
 .lt-btn.is-disabled { opacity: .7; cursor: default; }
 .lt-btn.is-disabled .lt-btn__icon { background: linear-gradient(135deg, #9fb3c4, #7b91a5); }
 .lt-btn.is-disabled .lt-btn__cta { color: var(--ink-soft); border-color: var(--sky-200); }
-.lt-btn.is-disabled:hover { background: rgba(255, 255, 255, .82); box-shadow: 0 14px 30px -18px rgba(14, 58, 92, .55); }
+.lt-btn.is-disabled:hover { background: rgba(255, 255, 255, .93); box-shadow: 0 14px 30px -18px rgba(14, 58, 92, .55); }
 
 .lt-foot {
   text-align: center; margin-top: 18px;
