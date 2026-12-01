@@ -11,14 +11,14 @@ const LINKS = [
     title: 'Ceremonia religiosa',
     place: 'Iglesia San Gabriel',
     detail: '11:00 a. m.',
-    href: 'https://maps.app.goo.gl/pNK979NrgHzibax27',
+    href: 'https://maps.app.goo.gl/vJcQS1UN3inPum4M7',
   },
   {
     kind: 'map',
     title: 'Recepción',
     place: 'Quinta Carolina',
     detail: '',
-    href: 'https://maps.app.goo.gl/vJcQS1UN3inPum4M7',
+    href: 'https://maps.app.goo.gl/pNK979NrgHzibax27',
   },
   {
     kind: 'whatsapp',
