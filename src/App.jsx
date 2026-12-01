@@ -9,11 +9,11 @@ const EVENT = {
   ceremony: {
     place: 'Iglesia San Gabriel',
     area: 'Valle de los Chillos',
-    mapUrl: 'https://maps.google.com/?q=Iglesia+San+Gabriel+Valle+de+los+Chillos',
+    mapUrl: 'https://maps.app.goo.gl/pNK979NrgHzibax27',
   },
   reception: {
     place: 'Quinta Carolina',
-    mapUrl: 'https://maps.google.com/?q=Quinta+Carolina+Valle+de+los+Chillos',
+    mapUrl: 'https://maps.app.goo.gl/vJcQS1UN3inPum4M7',
   },
   rsvpDeadline: '5 de enero de 2027',
   rsvpUrl: 'https://form.jotform.com/thonyyepez97/confirmacion--xv-mara-emilia',
