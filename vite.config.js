@@ -10,6 +10,7 @@ export default defineConfig({
         main: 'index.html',
         galeria: 'galeria.html',
         tarjeta: 'tarjeta.html',
+        links: 'links.html',
       },
     },
   },
