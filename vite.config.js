@@ -9,7 +9,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         galeria: 'galeria.html',
-        tarjeta: 'tarjeta-qr.html',
+        tarjeta: 'tarjeta.html',
       },
     },
   },
