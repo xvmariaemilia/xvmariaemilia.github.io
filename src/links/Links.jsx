@@ -9,6 +9,7 @@ const LINKS = [
   {
     kind: 'map',
     title: 'Ceremonia religiosa',
+    icon: 'church',
     place: 'Iglesia San Gabriel',
     area: 'Valle de los Chillos',
     image: 'https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QW8uU_LfROpfQQcnwvuQtZQVGCWQJ77umbiSJAOhdmBcqfoYMHfQgP7xb1Z881x74yqh22_lCaI5rHwYzxOIVDOAR9a841yZ5X8Z805PZkOiUvolfCSI_nfveF8-QunfCbPnRT=w900-k-no',
@@ -18,6 +19,7 @@ const LINKS = [
   {
     kind: 'map',
     title: 'Recepción',
+    icon: 'food',
     place: 'Quinta Carolina',
     // Foto desde Google Maps; si deja de cargar, la tarjeta se muestra sin ella
     image: 'https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QMLQbQi7zujueEuqNGlEhQVwwS4JeLc1_UbK_cfozBM2Pd83QwhrQRP5EAT98BJsCYLFvqMpk79PYm44jSWLyJ0hcr63l1fZ5KsXNjym7qpr3EUTqL8m4lJKjjl6CobENvoovZrg=w900-k-no',
@@ -48,7 +50,31 @@ function Sparkle({ size = 14, filled = false }) {
   )
 }
 
+// Iconos de Hugeicons (core-free-icons, licencia MIT)
+const HUGEICONS = {
+  church: [
+    'M18.7889 14.3944L17 13.5V22C18.8856 22 19.8284 22 20.4142 21.4142C21 20.8284 21 19.8799 21 17.9828C21 16.7729 21 16.1679 20.7013 15.6846C20.4026 15.2013 19.8647 14.9323 18.7889 14.3944Z',
+    'M5.21114 14.3944L7 13.5V22C5.11438 22 4.17157 22 3.58579 21.4142C3 20.8284 3 19.8799 3 17.9828C3 16.7729 3 16.1679 3.2987 15.6846C3.5974 15.2013 4.13531 14.9323 5.21114 14.3944Z',
+    'M8.7812 8.81253L11.084 7.27735C11.3552 7.0965 11.674 7 12 7C12.326 7 12.6448 7.0965 12.916 7.27735L15.2188 8.81253C16.0907 9.39382 16.5267 9.68447 16.7633 10.1267C17 10.5688 17 11.0928 17 12.1407V22H7V12.1407C7 11.0928 7 10.5688 7.23665 10.1267C7.4733 9.68447 7.90927 9.39382 8.7812 8.81253Z',
+    'M10 22V19C10 17.8954 10.8954 17 12 17C13.1046 17 14 17.8954 14 19V22',
+    'M12 7V2',
+    'M10 4H14',
+    'M12.125 12.25H12M12.25 12.25C12.25 12.3881 12.1381 12.5 12 12.5C11.8619 12.5 11.75 12.3881 11.75 12.25C11.75 12.1119 11.8619 12 12 12C12.1381 12 12.25 12.1119 12.25 12.25Z',
+  ],
+  food: [
+    'M4 14H22',
+    'M5 22L5.93056 21.0694C6.45933 20.5407 6.72371 20.2763 7.05684 20.126C7.38997 19.9756 7.76314 19.9523 8.50947 19.9057L11.7619 19.7024C13.3604 19.6025 14.1597 19.5525 14.863 19.2148C15.5664 18.877 16.1051 18.2844 17.1824 17.0993L20 14H16.5L14.7071 15.7929C14.5879 15.9121 14.5282 15.9718 14.4662 16.0244C14.1472 16.2954 13.7512 16.4594 13.3341 16.4934C13.2529 16.5 13.1686 16.5 13 16.5M2 19L5.07774 15.9223C5.81669 15.1833 6.18617 14.8138 6.62171 14.5564C6.94612 14.3647 7.29599 14.2198 7.66095 14.126C8.15093 14 8.67345 14 9.71849 14H10.5C10.9647 14 11.197 14 11.3902 14.0384C12.1836 14.1962 12.8038 14.8164 12.9616 15.6098C13 15.803 13 16.0353 13 16.5M13 16.5H9.5',
+    'M5 11.5C5 7.08171 8.58171 3.5 13 3.5M13 3.5C17.4183 3.5 21 7.08171 21 11.5M13 3.5V2',
+  ],
+}
+
 function Icon({ kind }) {
+  if (HUGEICONS[kind])
+    return (
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {HUGEICONS[kind].map((d) => <path key={d} d={d} />)}
+      </svg>
+    )
   if (kind === 'whatsapp')
     return (
       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -60,6 +86,36 @@ function Icon({ kind }) {
       <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
       <circle cx="12" cy="9.5" r="2.5" />
     </svg>
+  )
+}
+
+/* ───────── Cuenta regresiva ───────── */
+const EVENT_DATE = new Date('2027-02-06T11:00:00-05:00')
+
+function Countdown() {
+  const calc = () => Math.max(0, EVENT_DATE.getTime() - Date.now())
+  const [ms, setMs] = useState(calc)
+  useEffect(() => {
+    const id = setInterval(() => setMs(calc()), 1000)
+    return () => clearInterval(id)
+  }, [])
+  const s = Math.floor(ms / 1000)
+  const parts = [
+    ['días', Math.floor(s / 86400)],
+    ['horas', Math.floor((s % 86400) / 3600)],
+    ['min', Math.floor((s % 3600) / 60)],
+    ['seg', s % 60],
+  ]
+  if (ms === 0) return <p className="lt-today">¡Hoy es el gran día! ✦</p>
+  return (
+    <div className="lt-countdown" role="timer" aria-label="Tiempo restante para la celebración">
+      {parts.map(([label, value]) => (
+        <span key={label} className="lt-countdown__cell">
+          <span className="lt-countdown__num">{String(value).padStart(2, '0')}</span>
+          <span className="lt-countdown__label">{label}</span>
+        </span>
+      ))}
+    </div>
   )
 }
 
@@ -129,6 +185,7 @@ export default function Links() {
         <p className="lt-kicker">Mis <span>XV años</span></p>
         <h1 className="lt-name">María Emilia</h1>
         <p className="lt-date"><Sparkle size={11} filled /> 6 de febrero de 2027 <Sparkle size={11} filled /></p>
+        <Countdown />
         <div className="lt-hint" aria-hidden="true">
           <span>Desliza</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
@@ -148,6 +205,12 @@ export default function Links() {
                 className={`lt-btn lt-btn--${l.kind} ${l.image ? 'has-image' : ''} ${disabled ? 'is-disabled' : ''}`}
                 {...(disabled ? { 'aria-disabled': true } : { href: l.href, target: '_blank', rel: 'noreferrer' })}
               >
+                {l.detail && (
+                  <span className="lt-btn__tab">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                    {l.detail}
+                  </span>
+                )}
                 {l.image && (
                   <span className="lt-btn__media">
                     <img
@@ -159,12 +222,11 @@ export default function Links() {
                     />
                   </span>
                 )}
-                <span className="lt-btn__icon"><Icon kind={l.kind} /></span>
+                <span className="lt-btn__icon"><Icon kind={l.icon || l.kind} /></span>
                 <span className="lt-btn__text">
                   <span className="lt-btn__title">{l.title}</span>
                   <span className="lt-btn__place">{l.place}</span>
                   {l.area && <span className="lt-btn__area">{l.area}</span>}
-                  {l.detail && <span className="lt-btn__detail">{l.detail}</span>}
                 </span>
                 <span className="lt-btn__cta">{disabled ? 'Próximamente' : l.kind === 'map' ? 'Abrir mapa' : 'Escribir'}</span>
               </Tag>
