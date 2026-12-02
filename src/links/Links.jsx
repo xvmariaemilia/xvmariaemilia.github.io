@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 /* ───────── Datos editables ───────── */
 // Número con código de país, sin + ni espacios (ej. 593991234567). Vacío = "Próximamente".
-const WHATSAPP = ''
+const WHATSAPP = '593999810982'
 const WHATSAPP_TEXT = '¡Hola! Te escribo por los XV años de María Emilia.'
 
 const LINKS = [
