@@ -136,6 +136,12 @@ body {
   box-shadow: 0 14px 30px -18px rgba(14, 58, 92, .55);
   transition: transform .2s var(--ease), box-shadow .2s, background .2s;
 }
+.lt-btn.has-image { flex-wrap: wrap; padding-top: 0; overflow: hidden; }
+.lt-btn__media {
+  flex: 0 0 calc(100% + 30px); margin: 0 -16px 2px -14px;
+  height: 150px; overflow: hidden; border-bottom: 1px solid rgba(196, 147, 47, .35);
+}
+.lt-btn__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lt-btn:active { transform: scale(.98); }
 .lt-btn:hover { background: #fff; box-shadow: 0 18px 34px -16px rgba(14, 58, 92, .6); }
 
