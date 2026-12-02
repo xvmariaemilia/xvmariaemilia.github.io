@@ -11,6 +11,7 @@ const LINKS = [
     title: 'Ceremonia religiosa',
     place: 'Iglesia San Gabriel',
     area: 'Valle de los Chillos',
+    image: 'https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QW8uU_LfROpfQQcnwvuQtZQVGCWQJ77umbiSJAOhdmBcqfoYMHfQgP7xb1Z881x74yqh22_lCaI5rHwYzxOIVDOAR9a841yZ5X8Z805PZkOiUvolfCSI_nfveF8-QunfCbPnRT=w900-k-no',
     detail: '11:00 a. m.',
     href: 'https://maps.app.goo.gl/vJcQS1UN3inPum4M7',
   },
