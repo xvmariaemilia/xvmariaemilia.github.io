@@ -18,6 +18,8 @@ const LINKS = [
     kind: 'map',
     title: 'Recepción',
     place: 'Quinta Carolina',
+    // Foto desde Google Maps; si deja de cargar, la tarjeta se muestra sin ella
+    image: 'https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QMLQbQi7zujueEuqNGlEhQVwwS4JeLc1_UbK_cfozBM2Pd83QwhrQRP5EAT98BJsCYLFvqMpk79PYm44jSWLyJ0hcr63l1fZ5KsXNjym7qpr3EUTqL8m4lJKjjl6CobENvoovZrg=w900-k-no',
     detail: '',
     href: 'https://maps.app.goo.gl/pNK979NrgHzibax27',
   },
@@ -142,9 +144,20 @@ export default function Links() {
           return (
             <Reveal key={l.title} delay={120 + i * 120}>
               <Tag
-                className={`lt-btn lt-btn--${l.kind} ${disabled ? 'is-disabled' : ''}`}
+                className={`lt-btn lt-btn--${l.kind} ${l.image ? 'has-image' : ''} ${disabled ? 'is-disabled' : ''}`}
                 {...(disabled ? { 'aria-disabled': true } : { href: l.href, target: '_blank', rel: 'noreferrer' })}
               >
+                {l.image && (
+                  <span className="lt-btn__media">
+                    <img
+                      src={l.image}
+                      alt={l.place}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => { e.currentTarget.parentElement.style.display = 'none' }}
+                    />
+                  </span>
+                )}
                 <span className="lt-btn__icon"><Icon kind={l.kind} /></span>
                 <span className="lt-btn__text">
                   <span className="lt-btn__title">{l.title}</span>
