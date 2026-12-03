@@ -46,11 +46,54 @@ body {
   transform: translateX(-50%);
   animation: photo-in 1.4s .2s var(--ease) backwards;
 }
+.lt-scene { position: absolute; inset: 0; will-change: transform, opacity; transform: translateZ(0); }
 .lt-photo {
+  position: relative; z-index: 1;
   display: block; width: 100%; height: 100%;
   object-fit: contain; object-position: bottom center;
-  will-change: transform, opacity;
-  transform: translateZ(0);
+}
+
+/* ───── Mariposas ───── */
+.bf {
+  position: absolute; z-index: 0; display: block;
+  animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+  animation-name: fly-a; animation-duration: 10s;
+}
+.lt-photo ~ .bf { z-index: 2; }
+.bf svg {
+  display: block; width: 100%; height: 100%; overflow: visible;
+  animation: flap .2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 3px rgba(14, 58, 92, .25));
+}
+.bf svg path { stroke-width: 1.2; stroke-linejoin: round; }
+.bf .bf__body { fill: none; stroke-linecap: round; stroke-width: 1.6; }
+.bf--sky path { fill: #b9d7f1; stroke: #1c64a0; }
+.bf--gold path { fill: #f3d88f; stroke: #9a6a14; }
+.bf--white path { fill: #ffffff; stroke: #3b8fd9; }
+.bf .bf__body { fill: none; }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
+@keyframes fly-a {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  25% { transform: translate(26px, -18px) rotate(10deg); }
+  50% { transform: translate(8px, -38px) rotate(-6deg); }
+  75% { transform: translate(-22px, -16px) rotate(8deg); }
+}
+@keyframes fly-b {
+  0%, 100% { transform: translate(0, 0) rotate(6deg); }
+  25% { transform: translate(-30px, -10px) rotate(-10deg); }
+  50% { transform: translate(0, -26px) rotate(4deg); }
+  75% { transform: translate(30px, -8px) rotate(12deg); }
+}
+@keyframes fly-c {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(14px, -28px) rotate(12deg); }
+  60% { transform: translate(-10px, -50px) rotate(-8deg); }
+}
+@keyframes fly-head {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  25% { transform: translate(-40px, 8px) rotate(-14deg); }
+  50% { transform: translate(-72px, -4px) rotate(4deg); }
+  75% { transform: translate(-32px, -14px) rotate(10deg); }
 }
 /* Desvanecido inferior: un degradado encima (más barato que mask-image en móvil) */
 .lt-photo-fade {
@@ -63,7 +106,7 @@ body {
 @keyframes photo-scroll { to { opacity: .12; transform: translateY(6vh) scale(1.06); } }
 @keyframes hero-scroll { to { opacity: 0; } }
 @supports (animation-timeline: scroll()) {
-  .lt-photo { animation: photo-scroll linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
+  .lt-scene { animation: photo-scroll linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
   .lt-hero { animation: hero-scroll linear both; animation-timeline: scroll(root); animation-range: 0 45vh; }
 }
 
