@@ -119,20 +119,34 @@ function Countdown() {
   )
 }
 
-/* ───────── Mariposas ───────── */
-// x / y en % de la escena de la foto, s = tamaño en px, d = duración del vuelo (s)
+/* ───────── Mariposas y destellos ───────── */
+// Cada mariposa entra, revolotea y se va; con 6 escalonadas cada 3 s, nunca hay más de 3 a la vez.
+// x / y en % de la escena de la foto, s = tamaño en px, p = recorrido, dl = desfase (s)
+const BF_CYCLE = 18
 const BUTTERFLIES = {
   back: [
-    { x: 10, y: 28, s: 22, c: 'sky', p: 'fly-a', d: 9, dl: 0 },
-    { x: 82, y: 40, s: 18, c: 'gold', p: 'fly-b', d: 11, dl: -3 },
-    { x: 18, y: 62, s: 16, c: 'white', p: 'fly-c', d: 10, dl: -6 },
-    { x: 76, y: 70, s: 20, c: 'sky', p: 'fly-a', d: 12, dl: -2 },
+    { x: 8, y: 30, s: 22, c: 'sky', p: 'bf-a', dl: 0 },
+    { x: 80, y: 46, s: 18, c: 'gold', p: 'bf-b', dl: -6 },
+    { x: 16, y: 66, s: 17, c: 'white', p: 'bf-c', dl: -12 },
   ],
   front: [
-    { x: 60, y: 2, s: 20, c: 'gold', p: 'fly-head', d: 8, dl: -1 },
-    { x: 36, y: 10, s: 15, c: 'sky', p: 'fly-b', d: 10, dl: -5 },
-    { x: 28, y: 52, s: 24, c: 'white', p: 'fly-c', d: 13, dl: -4 },
-    { x: 66, y: 58, s: 18, c: 'sky', p: 'fly-a', d: 11, dl: -7 },
+    { x: 58, y: 4, s: 20, c: 'gold', p: 'bf-head', dl: -3 },
+    { x: 30, y: 50, s: 24, c: 'white', p: 'bf-c', dl: -9 },
+    { x: 68, y: 60, s: 19, c: 'sky', p: 'bf-b', dl: -15 },
+  ],
+}
+
+// Destellos tipo luciérnaga: x / y en %, s = tamaño px, d = duración, dl = desfase, g = dorado
+const SPARKS = {
+  back: [
+    { x: 6, y: 18, s: 6, d: 4.2, dl: -1, g: 1 }, { x: 90, y: 24, s: 5, d: 5.1, dl: -3 },
+    { x: 14, y: 46, s: 4, d: 3.6, dl: -2, g: 1 }, { x: 86, y: 58, s: 6, d: 4.8, dl: -4 },
+    { x: 10, y: 80, s: 5, d: 5.4, dl: -1.5, g: 1 }, { x: 92, y: 82, s: 4, d: 3.9, dl: -2.5 },
+  ],
+  front: [
+    { x: 44, y: 2, s: 5, d: 4.4, dl: -2, g: 1 }, { x: 62, y: 16, s: 4, d: 3.4, dl: -0.5 },
+    { x: 34, y: 36, s: 5, d: 5, dl: -3.5, g: 1 }, { x: 70, y: 42, s: 4, d: 4.1, dl: -1.2 },
+    { x: 24, y: 72, s: 6, d: 4.6, dl: -2.8 }, { x: 74, y: 78, s: 5, d: 3.8, dl: -0.8, g: 1 },
   ],
 }
 
@@ -143,7 +157,7 @@ function Butterflies({ layer }) {
       className={`bf bf--${b.c}`}
       style={{
         left: `${b.x}%`, top: `${b.y}%`, width: b.s, height: b.s,
-        animationName: b.p, animationDuration: `${b.d}s`, animationDelay: `${b.dl}s`,
+        animationName: b.p, animationDuration: `${BF_CYCLE}s`, animationDelay: `${b.dl}s`,
       }}
     >
       <svg viewBox="0 0 40 32" style={{ animationDuration: `${0.18 + (i % 3) * 0.04}s` }}>
@@ -152,6 +166,19 @@ function Butterflies({ layer }) {
         <path className="bf__body" d="M20 9v14M20 10l-3-5M20 10l3-5" />
       </svg>
     </span>
+  ))
+}
+
+function Sparks({ layer }) {
+  return SPARKS[layer].map((f, i) => (
+    <span
+      key={i}
+      className={`ff ${f.g ? 'ff--gold' : ''}`}
+      style={{
+        left: `${f.x}%`, top: `${f.y}%`, width: f.s, height: f.s,
+        animationDuration: `${f.d}s`, animationDelay: `${f.dl}s`,
+      }}
+    />
   ))
 }
 
@@ -213,9 +240,11 @@ export default function Links() {
         <div className="lt-glow" />
         <div className="lt-photo-wrap">
           <div ref={photoRef} className="lt-scene">
+            <Sparks layer="back" />
             <Butterflies layer="back" />
             <img className="lt-photo" src="./muti.webp" alt="" decoding="async" />
             <Butterflies layer="front" />
+            <Sparks layer="front" />
           </div>
           <div className="lt-photo-fade" />
         </div>
