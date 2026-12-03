@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 /* ───────── Datos editables ───────── */
 // Número con código de país, sin + ni espacios (ej. 593991234567). Vacío = "Próximamente".
 const WHATSAPP = '593999810982'
-const WHATSAPP_TEXT = '¡Hola! Te escribo por los XV años de María Emilia.'
+const WHATSAPP_TEXT = '¡Hola! Tengo una duda sobre los XV años de María Emilia.'
 
 const LINKS = [
   {
@@ -28,8 +28,8 @@ const LINKS = [
   },
   {
     kind: 'whatsapp',
-    title: 'WhatsApp',
-    place: '¿Dudas? Escríbenos',
+    title: '¿Tienes alguna duda?',
+    place: 'Escríbele a la mamá de la quinceañera',
     detail: '',
     href: WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WHATSAPP_TEXT)}` : '',
   },
@@ -119,6 +119,42 @@ function Countdown() {
   )
 }
 
+/* ───────── Mariposas ───────── */
+// x / y en % de la escena de la foto, s = tamaño en px, d = duración del vuelo (s)
+const BUTTERFLIES = {
+  back: [
+    { x: 10, y: 28, s: 22, c: 'sky', p: 'fly-a', d: 9, dl: 0 },
+    { x: 82, y: 40, s: 18, c: 'gold', p: 'fly-b', d: 11, dl: -3 },
+    { x: 18, y: 62, s: 16, c: 'white', p: 'fly-c', d: 10, dl: -6 },
+    { x: 76, y: 70, s: 20, c: 'sky', p: 'fly-a', d: 12, dl: -2 },
+  ],
+  front: [
+    { x: 60, y: 2, s: 20, c: 'gold', p: 'fly-head', d: 8, dl: -1 },
+    { x: 36, y: 10, s: 15, c: 'sky', p: 'fly-b', d: 10, dl: -5 },
+    { x: 28, y: 52, s: 24, c: 'white', p: 'fly-c', d: 13, dl: -4 },
+    { x: 66, y: 58, s: 18, c: 'sky', p: 'fly-a', d: 11, dl: -7 },
+  ],
+}
+
+function Butterflies({ layer }) {
+  return BUTTERFLIES[layer].map((b, i) => (
+    <span
+      key={i}
+      className={`bf bf--${b.c}`}
+      style={{
+        left: `${b.x}%`, top: `${b.y}%`, width: b.s, height: b.s,
+        animationName: b.p, animationDuration: `${b.d}s`, animationDelay: `${b.dl}s`,
+      }}
+    >
+      <svg viewBox="0 0 40 32" style={{ animationDuration: `${0.18 + (i % 3) * 0.04}s` }}>
+        <path d="M20 16C14 4 2 2 3 10c1 5 9 6 17 6zM20 16c-7 1-14 6-11 11 3 3 9-4 11-11z" />
+        <path d="M20 16C26 4 38 2 37 10c-1 5-9 6-17 6zM20 16c7 1 14 6 11 11-3 3-9-4-11-11z" />
+        <path className="bf__body" d="M20 9v14M20 10l-3-5M20 10l3-5" />
+      </svg>
+    </span>
+  ))
+}
+
 /* ───────── Reveal ───────── */
 function Reveal({ children, delay = 0 }) {
   const ref = useRef(null)
@@ -176,7 +212,11 @@ export default function Links() {
       <div className="lt-bg" aria-hidden="true">
         <div className="lt-glow" />
         <div className="lt-photo-wrap">
-          <img ref={photoRef} className="lt-photo" src="./muti.webp" alt="" decoding="async" />
+          <div ref={photoRef} className="lt-scene">
+            <Butterflies layer="back" />
+            <img className="lt-photo" src="./muti.webp" alt="" decoding="async" />
+            <Butterflies layer="front" />
+          </div>
           <div className="lt-photo-fade" />
         </div>
       </div>
