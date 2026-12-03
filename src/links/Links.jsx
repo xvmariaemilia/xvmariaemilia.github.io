@@ -29,7 +29,7 @@ const LINKS = [
   {
     kind: 'whatsapp',
     title: '¿Tienes alguna duda?',
-    place: 'Escríbele a la mamá de la quinceañera',
+    place: 'Comunícate con la mamá de la quinceañera',
     detail: '',
     href: WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WHATSAPP_TEXT)}` : '',
   },
