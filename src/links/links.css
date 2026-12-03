@@ -57,7 +57,7 @@ body {
 .bf {
   position: absolute; z-index: 0; display: block;
   animation-timing-function: ease-in-out; animation-iteration-count: infinite;
-  animation-name: fly-a; animation-duration: 10s;
+  animation-name: bf-a; animation-duration: 18s; opacity: 0;
 }
 .lt-photo ~ .bf { z-index: 2; }
 .bf svg {
@@ -72,29 +72,55 @@ body {
 .bf--white path { fill: #ffffff; stroke: #3b8fd9; }
 .bf .bf__body { fill: none; }
 @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
-@keyframes fly-a {
-  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
-  25% { transform: translate(26px, -18px) rotate(10deg); }
-  50% { transform: translate(8px, -38px) rotate(-6deg); }
-  75% { transform: translate(-22px, -16px) rotate(8deg); }
+/* Cada recorrido: entra (aparece), revolotea y sale (desaparece) en ~45 % del ciclo */
+@keyframes bf-a {
+  0% { opacity: 0; transform: translate(-36px, 26px) rotate(-12deg); }
+  6% { opacity: 1; }
+  16% { transform: translate(0, 0) rotate(8deg); }
+  28% { transform: translate(28px, -22px) rotate(-6deg); }
+  38% { opacity: 1; transform: translate(10px, -46px) rotate(10deg); }
+  46%, 100% { opacity: 0; transform: translate(42px, -78px) rotate(-4deg); }
 }
-@keyframes fly-b {
-  0%, 100% { transform: translate(0, 0) rotate(6deg); }
-  25% { transform: translate(-30px, -10px) rotate(-10deg); }
-  50% { transform: translate(0, -26px) rotate(4deg); }
-  75% { transform: translate(30px, -8px) rotate(12deg); }
+@keyframes bf-b {
+  0% { opacity: 0; transform: translate(36px, 22px) rotate(12deg); }
+  6% { opacity: 1; }
+  16% { transform: translate(0, 0) rotate(-8deg); }
+  28% { transform: translate(-30px, -16px) rotate(6deg); }
+  38% { opacity: 1; transform: translate(-6px, -42px) rotate(-10deg); }
+  46%, 100% { opacity: 0; transform: translate(-44px, -74px) rotate(4deg); }
 }
-@keyframes fly-c {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  30% { transform: translate(14px, -28px) rotate(12deg); }
-  60% { transform: translate(-10px, -50px) rotate(-8deg); }
+@keyframes bf-c {
+  0% { opacity: 0; transform: translate(0, 40px) rotate(0deg); }
+  6% { opacity: 1; }
+  18% { transform: translate(16px, 8px) rotate(12deg); }
+  30% { transform: translate(-12px, -22px) rotate(-8deg); }
+  38% { opacity: 1; transform: translate(8px, -48px) rotate(6deg); }
+  46%, 100% { opacity: 0; transform: translate(-10px, -86px) rotate(-6deg); }
 }
-@keyframes fly-head {
-  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
-  25% { transform: translate(-40px, 8px) rotate(-14deg); }
-  50% { transform: translate(-72px, -4px) rotate(4deg); }
-  75% { transform: translate(-32px, -14px) rotate(10deg); }
+@keyframes bf-head {
+  0% { opacity: 0; transform: translate(40px, -24px) rotate(10deg); }
+  6% { opacity: 1; }
+  16% { transform: translate(0, 0) rotate(-6deg); }
+  26% { transform: translate(-40px, 8px) rotate(-14deg); }
+  36% { opacity: 1; transform: translate(-72px, -4px) rotate(4deg); }
+  46%, 100% { opacity: 0; transform: translate(-110px, -40px) rotate(-8deg); }
 }
+
+/* ───── Destellos (luciérnagas) ───── */
+.ff {
+  position: absolute; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0%, rgba(207, 227, 243, .9) 35%, rgba(59, 143, 217, 0) 70%);
+  opacity: 0;
+  animation-name: twinkle; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+}
+.ff--gold { background: radial-gradient(circle, #fffbe8 0%, rgba(233, 196, 106, .95) 35%, rgba(196, 147, 47, 0) 70%); }
+.lt-photo ~ .ff { z-index: 2; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  45% { opacity: 1; transform: translate(4px, -10px) scale(2.2); }
+  60% { opacity: .8; transform: translate(-3px, -14px) scale(1.1); }
+}
+
 /* Desvanecido inferior: un degradado encima (más barato que mask-image en móvil) */
 .lt-photo-fade {
   position: absolute; left: -10%; right: -10%; bottom: 0; height: 38%;
